@@ -11,6 +11,14 @@
 - Retitled `claimittexas-gov-explained`, `capitalize-401k-finder-review` and `what-is-naupa-unclaimed-property` on Search Console evidence; two links to redirected asset URLs now point at the state hub.
 - `docs/seo_geo_content_plan.md` gains a page-ownership map; proposals for a person are in `docs/link-keyword-sweep-2026-12-11.md`.
 
+## 2026-10-19: Journey analytics instrumentation
+- **Who and which plan.** `lib/analytics-identity.ts` sends `oh_plan` (`anonymous`, or `paid` after a verified purchase) and, for buyers only, `oh_user_ref` (the first 16 hex of SHA-256 over the checkout session id, computed server-side). Both are sent only with analytics consent. `oh_is_test` is never sent: Frifti has no accounts and no test-account marker.
+- **No consent control yet.** Nothing in the product records analytics consent, so consent is never granted and no user property is sent. Consent is read from `frifti-analytics-consent` and only the value `granted` counts. Events themselves are unchanged.
+- **Purchase identity.** `PurchaseTracked` identifies the buyer as `paid` (consent-gated) before the `purchase` event, and remembers the reference so later page loads stay `paid`.
+- **Failure capture.** `app/global-error.tsx` sends `error_boundary_shown`. A paid session whose product, state or asset cannot be rebuilt is reported to Sentry as `checkout_kit_rebuild_failed`.
+- **Shared analytics client.** `lib/openhelm-analytics*.ts` re-synced from the canonical service, which adds `identify({ plan: "anonymous" })` with no ref.
+- **Tests.** `test/analytics-identity.test.mts` (consent gate, identity rules, pinned hash) and `test/analytics-emission.test.mts` (what reaches the GA4 dataLayer).
+
 ## 2026-11-17: Content refresh (lifecycle pass)
 
 - `capitalize-401k-finder-review`: title now carries the year and the intent ("Is the Free 401(k) Finder Worth It?"). The "you don't pay anything" claim is qualified: the basic search and rollover are free, but an optional paid membership (Capitalize Plus) exists with its price unpublished. Timeline changed to "a few days to a few weeks" in the table, pros/cons and FAQ. Sources are cited in a note (Finder, ConsumerAffairs). `updated` set to 2026-11-17 after the substantive change.

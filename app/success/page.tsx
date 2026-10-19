@@ -89,6 +89,15 @@ export default async function Success({ searchParams }: { searchParams: Promise<
   );
 
   if (!product || !state || !asset) {
+    // Paid, but the claim details in the session metadata do not map to a known product, state or
+    // asset. The buyer is stalled on a confirmation with no kit, so report it (ids only).
+    captureServerMessage("checkout_kit_rebuild_failed", {
+      scope: "checkout",
+      sessionId,
+      product: m.product ?? "",
+      state: m.state ?? "",
+      asset: m.asset ?? "",
+    });
     return (
       <Shell>
         {tracker}

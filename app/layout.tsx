@@ -10,6 +10,7 @@ import { NAV_LINKS } from "@/lib/nav";
 import { FeedbackButton } from "@/components/FeedbackButton";
 import { JsonLd } from "@/components/JsonLd";
 import { OpenHelmAnalytics } from "../lib/openhelm-analytics";
+import { AnalyticsIdentity } from "@/components/AnalyticsIdentity";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -120,6 +121,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </footer>
 
         <OpenHelmAnalytics />
+        <AnalyticsIdentity />
       </body>
     </html>
   );
