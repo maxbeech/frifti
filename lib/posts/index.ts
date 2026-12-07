@@ -5,6 +5,7 @@ import { post as doYouPayTaxesOnUnclaimedMoney } from "./data/do-you-pay-taxes-o
 import { post as findMassMoneyFindmassmoneyGovExplained } from "./data/find-mass-money-findmassmoney-gov-explained";
 import { post as governmentUnclaimedMoneyFullList } from "./data/government-unclaimed-money-full-list";
 import { post as howLongDoesUnclaimedPropertyTake } from "./data/how-long-does-unclaimed-property-take";
+import { post as howToClaimUnclaimedMoney } from "./data/how-to-claim-unclaimed-money";
 import { post as howToFindALostPension } from "./data/how-to-find-a-lost-pension";
 import { post as howToFindOld401k } from "./data/how-to-find-old-401k";
 import { post as howToFindUnclaimedMoneyCompleteGuide } from "./data/how-to-find-unclaimed-money-complete-guide";
@@ -55,6 +56,7 @@ export const POSTS: Post[] = [
   unclaimedSettlementMoney,
   unclaimedMoneyInPennsylvaniaFreeSearch,
   unclaimedChecksUncashedCheckSearch,
+  howToClaimUnclaimedMoney,
 ];
 
 export function getPost(slug: string): Post | undefined {
