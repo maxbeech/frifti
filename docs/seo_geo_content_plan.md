@@ -1,6 +1,6 @@
 # Frifti — SEO & GEO Content Plan
 
-Refreshed 2026-10-18. Every page must rank in Google and earn citations from AI assistants, so each page leads with the free answer, names the official source and sits under one parent entity.
+Refreshed 2026-10-18; link and keyword sweep 2026-12-11 (section 6). Every page must rank in Google and earn citations from AI assistants, so each page leads with the free answer, names the official source and sits under one parent entity.
 
 Volumes: Google Ads Keyword Planner, US, average monthly searches, pulled 2026-10-18. Format: keyword | volume/competition. `unverified` means no Keyword Planner figure came back. `unrated` means a volume came back without a competition label.
 
@@ -31,12 +31,8 @@ Volumes: Google Ads Keyword Planner, US, average monthly searches, pulled 2026-1
 - how to verify unclaimed property | unverified
 - how to claim unclaimed money for a business | unverified
 - what documents do you need to claim unclaimed property | unverified
-- claimittexas.gov legit | 1,000/unrated
-- is claim it texas legit | 260/LOW
+- is claimittexas.gov legit (one target; variants: claimittexas gov legit 1,300, claimittexas.gov legit 1,000, is claim it texas legit 260, is claimittexas gov legit 480) | 1,300/LOW · owner: /blog/claimittexas-gov-explained (retitled 2026-12-11)
 - missingmoney com alternative | unverified
-- claimittexas gov legit | 1,300/LOW
-- is claimittexas gov legit | 480/LOW
-- is claimittexas.gov legit | 480/LOW
 
 **Connected Entities** (government portals, associations and named competitors)
 - naupa | 3,600/LOW
@@ -96,7 +92,7 @@ Competition index 0 to 4 on specific jurisdictions, documents or estate cases. A
 ## (5) Semantic Clusters
 Other keywords with a Keyword Planner volume, ordered within each cluster by volume × ease (volume × (100 − competition index) ÷ 100). Terms without brand fit were dropped.
 
-**State unclaimed property (parent: unclaimed property)**
+**State unclaimed property (parent: unclaimed property).** State hubs are `noindex, follow` (templated, see docs/search-console-remediation.md), so these terms are owned by guides, not hubs. Variants such as `unclaimed money california`, `ohio unclaimed funds`, `unclaimed property florida` are the same intent as the base term and are not separate targets.
 - california unclaimed property | 110,000/LOW
 - texas unclaimed property | 49,500/LOW
 - illinois unclaimed property | 40,500/LOW
@@ -216,3 +212,21 @@ Other keywords with a Keyword Planner volume, ordered within each cluster by vol
 
 **Abandoned and other property (parent: unclaimed property)**
 - abandoned property | 2,400/LOW
+
+## (6) Page ownership and Search Console striking distance (sweep 2026-12-11)
+
+Search Console, 90 days to 2026-12-10: 5 clicks, about 900 impressions in total. 70% of impressions sit at position 40+, so the site is still being discovered. Brand query `frifti` is the only converting query (pos 2.4).
+
+Owner pages (one keyword family, one page; no state hub owns a keyword while it is noindex):
+- unclaimed money / find unclaimed money -> /blog/how-to-find-unclaimed-money-complete-guide (pillar, cluster "Find and claim")
+- is unclaimed property search free / are unclaimed money sites legit -> /blog/is-unclaimed-property-search-free (pillar, cluster "Legit and free")
+- missingmoney.com legit / alternative -> /blog/is-missingmoney-com-legit and /missingmoney-alternative
+- claimittexas / is claimittexas.gov legit -> /blog/claimittexas-gov-explained (pos 13 on `claimittexas`, 71 impressions at pos 45)
+- capitalize 401k finder -> /blog/capitalize-401k-finder-review (pos 15, 12 impressions; retitled)
+- what is naupa / how does unclaimed property work -> /blog/what-is-naupa-unclaimed-property (pos 1 to 13; retitled)
+- find mass money -> /blog/find-mass-money-findmassmoney-gov-explained; pennsylvania -> /blog/unclaimed-money-in-pennsylvania-free-search
+- life insurance (`john hancock unclaimed life insurance`, 10 impressions at pos 93) -> /blog/unclaimed-life-insurance-policy-finder; needs an insurer section, not a new page
+
+State-agency query evidence (all at pos 45 to 90, no clicks): iowa treasure hunt, colorado escheatment laws, indiana unclaimed property act, kansas state treasurer, louisiana department of treasury, michigan escheat. These are holder-reporting and agency-name queries, not owner searches. A guide "Unclaimed property reporting for businesses (holders): state deadlines" is the only new-page candidate; hold until impressions pass 200 a month.
+
+Do next (writer agent): (1) insurer-by-insurer section in the life insurance guide; (2) `how to claim unclaimed money for a business` (unverified volume, add Keyword Planner check); (3) `unclaimed property all states` (210/mo) as a table section in the multi-state guide.

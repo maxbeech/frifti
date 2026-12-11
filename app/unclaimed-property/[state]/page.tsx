@@ -8,6 +8,8 @@ import { Accordion } from "@/components/ui/Accordion";
 import { SITE } from "@/lib/site";
 import { STATES, getState } from "@/lib/states";
 import { faqJsonLd, type QA } from "@/lib/faq";
+import { POSTS } from "@/lib/posts";
+import { guidesForState } from "@/lib/posts/clusters";
 
 export const dynamicParams = false;
 export const revalidate = 604800; // 1 week ISR
@@ -47,6 +49,7 @@ export default async function StatePage({ params }: { params: Promise<{ state: s
   if (!s) notFound();
 
   const faq = stateFaq(s.name, s.agency);
+  const guides = guidesForState(s.slug, POSTS);
   const breadcrumb = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -95,6 +98,22 @@ export default async function StatePage({ params }: { params: Promise<{ state: s
       <section className="space-y-4">
         <h2 className="font-display text-2xl text-ink">{s.name} unclaimed property FAQ</h2>
         <Accordion items={faq} />
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="font-display text-2xl text-ink">Guides before you claim in {s.name}</h2>
+        <ul className="list-disc space-y-1 pl-5">
+          {guides.map((g) => (
+            <li key={g.slug}>
+              <Link href={`/blog/${g.slug}`} className="text-ink hover:underline">{g.title}</Link>
+            </li>
+          ))}
+          <li>
+            <Link href="/blog/how-to-find-unclaimed-money-complete-guide" className="text-ink hover:underline">
+              The complete guide to finding unclaimed money in any state
+            </Link>
+          </li>
+        </ul>
       </section>
 
       <p className="text-xs text-muted">

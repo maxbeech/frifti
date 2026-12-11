@@ -5,6 +5,7 @@ import "./products.test.mts";
 import "./partners.test.mts";
 import "./kit.test.mts";
 import "./posts.test.mts";
+import "./clusters.test.mts";
 import "./jsonld.test.mts";
 import "./analytics.test.mts";
 import "./analytics-events.test.mts";

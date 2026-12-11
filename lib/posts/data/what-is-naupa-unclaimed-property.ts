@@ -2,12 +2,12 @@ import type { Post } from "../types";
 
 export const post: Post = {
   slug: "what-is-naupa-unclaimed-property",
-  title: "NAUPA Explained: What It Is and Why It Matters",
+  title: "What Is NAUPA? How Unclaimed Property Works",
   category: "news",
   format: "trend",
   author: "Frifti Content Team",
   published: "2026-07-01",
-  updated: "2026-07-01",
+  updated: "2026-12-11",
   description: "NAUPA is the association behind state unclaimed-property standards and MissingMoney.com. Here's what it does and why its awareness push matters.",
   primaryKeyword: "naupa",
   supportingKeywords: [

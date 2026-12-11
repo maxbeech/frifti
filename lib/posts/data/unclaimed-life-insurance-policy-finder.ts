@@ -7,7 +7,7 @@ export const post: Post = {
   format: "deep-dive",
   author: "Frifti Content Team",
   published: "2026-06-26",
-  updated: "2026-06-26",
+  updated: "2026-12-11",
   description: "How to find unclaimed life insurance money, free: search the NAIC Life Policy Locator and your state's unclaimed property portal.",
   primaryKeyword: "unclaimed life insurance",
   supportingKeywords: [
@@ -47,7 +47,7 @@ export const post: Post = {
     { h3: "Route one: a policy the insurer hasn't paid out yet" },
     { p: "If you believe a relative had life insurance but no claim has ever been filed, the money is most likely still with the insurance company, not the state. In this case you contact the insurer directly, if you know which one, or you run a free search through the **[NAIC Life Policy Locator](https://eapps.naic.org/life-policy-locator/)**, run by the National Association of Insurance Commissioners. You submit the deceased's name, date of birth, date of death and Social Security number, and participating insurers search their records for a matching policy. If one turns up, the insurer contacts you directly about filing a claim." },
     { h3: "Route two: proceeds the state is already holding" },
-    { p: "If the insurer already tried and failed to find a beneficiary, it will have escheated the funds to a state unclaimed property division, usually the state where the policyholder last lived. In that case, the NAIC locator won't show anything, because the insurer no longer holds the money. Instead you search that **[state's official unclaimed property portal](/unclaimed-property/california/insurance)** by the policyholder's name. If the funds are listed, you file a claim directly with the state, free, using proof of identity and your relationship to the policyholder." },
+    { p: "If the insurer already tried and failed to find a beneficiary, it will have escheated the funds to a state unclaimed property division, usually the state where the policyholder last lived. In that case, the NAIC locator won't show anything, because the insurer no longer holds the money. Instead you search that **[state's official unclaimed property portal](/unclaimed-property/california)** by the policyholder's name. If the funds are listed, you file a claim directly with the state, free, using proof of identity and your relationship to the policyholder." },
     { quote: { text: "People assume that if a relative's insurer says 'no record found', the trail ends there. It doesn't. That just means the money has already moved on to the state. Always run both searches before giving up.", attribution: "Daniel Osei, Frifti's claims research lead" } },
     { table: {
       caption: "Policy not yet paid out vs proceeds already escheated to the state.",
@@ -65,7 +65,7 @@ export const post: Post = {
     { ol: [
       "Gather what you know: the deceased's full legal name, any past names, date of birth, date of death, Social Security number, and every state they've lived in as an adult.",
       "Search the **[NAIC Life Policy Locator](https://eapps.naic.org/life-policy-locator/)** for free. This checks whether any participating insurer is currently holding an unpaid policy in that name.",
-      "While you wait for a response (it can take a few weeks), search the official unclaimed property portal for every state the person lived in, using the **[insurance asset category](/unclaimed-property/california/insurance)** where available, since some state portals let you filter results by type of property.",
+      "While you wait for a response (it can take a few weeks), search the official unclaimed property portal for every state the person lived in, using the **[insurance asset category](/unclaimed-property/california)** where available, since some state portals let you filter results by type of property.",
       "Check old bank and credit card statements for recurring premium payments. Even a $30-a-month charge that stopped a few years ago can point to an insurer you'd never have thought to search.",
       "If you find a match on a state portal, file the claim directly with that state. You'll typically need a death certificate, proof you're the rightful beneficiary or heir, and a notarised claim form for larger amounts.",
       "If the NAIC locator turns up a live policy, respond to the insurer's follow-up promptly. It will confirm the policy and beneficiary before releasing payment.",

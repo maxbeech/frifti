@@ -2,13 +2,13 @@ import type { Post } from "../types";
 
 export const post: Post = {
   slug: "claimittexas-gov-explained",
-  title: "ClaimItTexas.gov Explained: How It Really Works",
+  title: "Is ClaimItTexas.gov Legit? How the Texas Portal Works",
   category: "news",
   format: "trend",
   author: "Frifti Content Team",
   published: "2026-07-01",
-  updated: "2026-10-21",
-  description: "ClaimItTexas.gov is the real, free state-run unclaimed property portal from the Texas Comptroller. Here's how it works and how to use it well.",
+  updated: "2026-12-11",
+  description: "Yes, ClaimItTexas.gov is the Texas Comptroller's free unclaimed property portal. How to search, what to send and how to spot lookalike sites.",
   primaryKeyword: "claimittexas",
   supportingKeywords: [
     "claimittexas gov",

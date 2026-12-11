@@ -2,12 +2,12 @@ import type { Post } from "../types";
 
 export const post: Post = {
   slug: "capitalize-401k-finder-review",
-  title: "Capitalize Review (2026): Is the Free 401(k) Finder Worth It?",
+  title: "Capitalize 401k Finder Review (2026): Worth Using?",
   category: "reviews",
   format: "review",
   author: "Frifti Content Team",
   published: "2026-06-26",
-  updated: "2026-11-17",
+  updated: "2026-12-11",
   description: "An honest Capitalize review: how the free 401(k) finder and rollover service works, real pros and cons, and who it actually suits.",
   primaryKeyword: "capitalize 401k review",
   supportingKeywords: [

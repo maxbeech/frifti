@@ -11,6 +11,7 @@ import { SITE } from "@/lib/site";
 import { POSTS, getPost } from "@/lib/posts";
 import { faqJsonLd } from "@/lib/faq";
 import { buildToc } from "@/lib/posts/toc";
+import { clustersFor } from "@/lib/posts/clusters";
 import { blogPostingLd, howToLd, reviewLd } from "@/lib/posts/schema";
 
 export const dynamicParams = false;
@@ -59,6 +60,15 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
   const toc = buildToc(post.body);
   const related = post.related.map((s) => getPost(s)).filter((p): p is NonNullable<typeof p> => Boolean(p));
   const relatedSlugs = new Set([post.slug, ...related.map((r) => r.slug)]);
+  const clusters = clustersFor(post.slug).map((c) => {
+    const pillar = c.pillar === post.slug ? null : getPost(c.pillar);
+    const siblings = [c.pillar, ...c.members]
+      .filter((s) => s !== post.slug && s !== pillar?.slug && !relatedSlugs.has(s))
+      .map((s) => getPost(s))
+      .filter((p): p is NonNullable<typeof p> => Boolean(p))
+      .slice(0, 5);
+    return { cluster: c, pillar, siblings };
+  });
   const moreGuides = [...POSTS]
     .filter((p) => !relatedSlugs.has(p.slug))
     .sort((a, b) => (a.published < b.published ? 1 : -1));
@@ -130,6 +140,25 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
           </ul>
         </section>
       )}
+
+      {clusters.map(({ cluster, pillar, siblings }) => (
+        <section key={cluster.id} className="space-y-2 rounded-xl border border-line bg-bg p-5">
+          <h2 className="text-lg font-semibold text-ink">More on: {cluster.title}</h2>
+          <p className="text-sm text-body">{cluster.blurb}</p>
+          <ul className="list-disc space-y-1 pl-5">
+            {pillar && (
+              <li>
+                Start with the main guide: <Link href={`/blog/${pillar.slug}`} className="text-ink underline underline-offset-2">{pillar.title}</Link>
+              </li>
+            )}
+            {siblings.map((g) => (
+              <li key={g.slug}>
+                <Link href={`/blog/${g.slug}`} className="text-ink hover:underline">{g.title}</Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
 
       {moreGuides.length > 0 && (
         <section className="space-y-2 pt-2">
