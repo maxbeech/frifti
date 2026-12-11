@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-11: Links and keyword sweep
+
+- `lib/posts/clusters.ts`: four guide clusters with pillars. Post pages, the blog index and every state hub now link into them automatically (test: `test/clusters.test.mts`).
+- Retitled `claimittexas-gov-explained`, `capitalize-401k-finder-review` and `what-is-naupa-unclaimed-property` on Search Console evidence; two links to redirected asset URLs now point at the state hub.
+- `docs/seo_geo_content_plan.md` gains a page-ownership map; proposals for a person are in `docs/link-keyword-sweep-2026-12-11.md`.
+
 ## 2026-11-17: Content refresh (lifecycle pass)
 
 - `capitalize-401k-finder-review`: title now carries the year and the intent ("Is the Free 401(k) Finder Worth It?"). The "you don't pay anything" claim is qualified: the basic search and rollover are free, but an optional paid membership (Capitalize Plus) exists with its price unpublished. Timeline changed to "a few days to a few weeks" in the table, pros/cons and FAQ. Sources are cited in a note (Finder, ConsumerAffairs). `updated` set to 2026-11-17 after the substantive change.
