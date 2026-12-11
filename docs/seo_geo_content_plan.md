@@ -215,7 +215,7 @@ Other keywords with a Keyword Planner volume, ordered within each cluster by vol
 
 ## (6) Page ownership and Search Console striking distance (sweep 2026-12-11)
 
-Search Console, 90 days to 2026-12-10: 5 clicks, about 900 impressions in total. 70% of impressions sit at position 40+, so the site is still being discovered. Brand query `frifti` is the only converting query (pos 2.4).
+Search Console, 90 days to 2026-12-10: 7 clicks, 741 impressions, average position 52.7, so the site is still being discovered. Brand query `frifti` is the only converting query (pos 2.4).
 
 Owner pages (one keyword family, one page; no state hub owns a keyword while it is noindex):
 - unclaimed money / find unclaimed money -> /blog/how-to-find-unclaimed-money-complete-guide (pillar, cluster "Find and claim")
