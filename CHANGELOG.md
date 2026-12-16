@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-16: Top-of-guide wizard CTA
+
+- `app/blog/[slug]/page.tsx`: every guide now shows a "Start your free claim checklist" block above the article body, linking to the home wizard (`/#search`). GA4 (last 28 days) showed about three quarters of sessions landing on guides, where the only route into the wizard was the end-of-article CTA; plan-generation was 0 from guide landings. The end-of-article CTA is kept.
+- Test: `test/blog-top-wizard-cta.test.mts` pins the block's position before the TOC and the article body, and its `/#search` link.
+
 ## 2026-12-11: Links and keyword sweep
 
 - `lib/posts/clusters.ts`: four guide clusters with pillars. Post pages, the blog index and every state hub now link into them automatically (test: `test/clusters.test.mts`).

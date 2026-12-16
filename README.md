@@ -49,6 +49,7 @@ Three routes, all built around the promise that claiming from a state is **alway
 - `/unclaimed-property/[state]/[asset]` — removed; 301s to the state hub (see `docs/seo_recovery_2026_10.md`).
 - `/premium` — Claim Kit & Estate Report sales page (personalised from claim params)
 - `/blog`, `/blog/[slug]` — 25 hand-written Academy, News & Review posts (see `lib/posts/`)
+  Each guide carries a free-wizard CTA above the article body as well as after the FAQ (`test/blog-top-wizard-cta.test.mts`).
 - `/missingmoney-alternative` — competitor comparison
 - `/disclosure` — affiliate & advertising disclosure
 - `/api/checkout` — one-time Stripe Checkout (graceful degradation)

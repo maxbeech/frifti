@@ -106,6 +106,14 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
         </a>
       </p>
 
+      {/* Top-of-article route into the free wizard. Readers mostly arrive here from search and
+          leave before the end-of-article CTA, so the only path to a claim checklist must not
+          depend on scrolling to the bottom. Links to the home wizard (#search), which needs a state. */}
+      <div className="rounded-xl border border-line bg-bg p-5" data-testid="blog-top-wizard-cta">
+        <p className="text-sm font-medium text-ink">Free: find your state&apos;s official portal and build your claim checklist.</p>
+        <Button href="/#search" size="sm" className="mt-2">Start your free claim checklist</Button>
+      </div>
+
       {toc.length > 1 && (
         <nav aria-label="Table of contents" className="rounded-xl border border-line bg-bg p-4">
           <p className="mb-2 text-sm font-semibold text-ink">On this page</p>
