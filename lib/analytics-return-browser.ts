@@ -1,4 +1,4 @@
-// Generated from OpenHelm/shared/src/analytics-return-browser.ts; use install-active-return.mjs.
+// Canonical source: OpenHelm/shared/src/analytics-return-browser.ts (active-return-v1). Copied verbatim except the import specifier.
 /** Browser adapter shared with generated product clients. Consent is a port. */
 import {
   ACTIVE_RETURN_POLICY, parseReturnState, reduceActiveReturn,

@@ -1,4 +1,4 @@
-// Generated from OpenHelm/shared/src/analytics-return.ts; use install-active-return.mjs.
+// Canonical source: OpenHelm/shared/src/analytics-return.ts (active-return-v1). Copied verbatim except the import specifier, which Next resolves without the .js extension.
 /**
  * Provider-neutral active-return contract. Products receive this module through
  * Products/_services/openhelm-analytics; the installer copies it verbatim.

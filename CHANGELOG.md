@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-17: Active-return measurement behind consent
+
+- Removed the shared tracker mount from `lib/openhelm-analytics.tsx`. It had been mounted without a consent key, so `oh_first_visit` and `oh_active_return` were sent to every visitor. It now mounts only through `components/ActiveReturnMount.tsx`, which reads the same consent key (`frifti-analytics-consent`, value `granted`) as `identify()`.
+- `lib/analytics-return.ts` and `lib/analytics-return-browser.ts` are the shared `active-return-v1` contract, copied from `OpenHelm/shared/src` with only the import specifier changed. Handled failures (storage unavailable, a tracker error) are reported to Sentry with ids and codes only.
+- `app/layout.tsx` mounts identity and the tracker before `<main>`, pinned by `test/analytics-layout-order.test.mts`.
+- Tests: `test/active-return.test.mts` (contract, consent gate, storage-failure reporting), `test/active-return-mount.test.mts` (mount wiring, Sentry routing, no unconsented mount).
+- Not yet live for anyone: no consent control writes `frifti-analytics-consent`, so no visitor is measured by `oh_first_visit` / `oh_active_return` until one ships.
+
 ## 2026-12-16: Top-of-guide wizard CTA
 
 - `app/blog/[slug]/page.tsx`: every guide now shows a "Start your free claim checklist" block above the article body, linking to the home wizard (`/#search`). GA4 (last 28 days) showed about three quarters of sessions landing on guides, where the only route into the wizard was the end-of-article CTA; plan-generation was 0 from guide landings. The end-of-article CTA is kept.
@@ -10,6 +18,14 @@
 - `lib/posts/clusters.ts`: four guide clusters with pillars. Post pages, the blog index and every state hub now link into them automatically (test: `test/clusters.test.mts`).
 - Retitled `claimittexas-gov-explained`, `capitalize-401k-finder-review` and `what-is-naupa-unclaimed-property` on Search Console evidence; two links to redirected asset URLs now point at the state hub.
 - `docs/seo_geo_content_plan.md` gains a page-ownership map; proposals for a person are in `docs/link-keyword-sweep-2026-12-11.md`.
+
+## 2026-10-19: Journey analytics instrumentation
+- **Who and which plan.** `lib/analytics-identity.ts` sends `oh_plan` (`anonymous`, or `paid` after a verified purchase) and, for buyers only, `oh_user_ref` (the first 16 hex of SHA-256 over the checkout session id, computed server-side). Both are sent only with analytics consent. `oh_is_test` is never sent: Frifti has no accounts and no test-account marker.
+- **No consent control yet.** Nothing in the product records analytics consent, so consent is never granted and no user property is sent. Consent is read from `frifti-analytics-consent` and only the value `granted` counts. Events themselves are unchanged.
+- **Purchase identity.** `PurchaseTracked` identifies the buyer as `paid` (consent-gated) before the `purchase` event, and remembers the reference so later page loads stay `paid`.
+- **Failure capture.** `app/global-error.tsx` sends `error_boundary_shown`. A paid session whose product, state or asset cannot be rebuilt is reported to Sentry as `checkout_kit_rebuild_failed`.
+- **Shared analytics client.** `lib/openhelm-analytics*.ts` re-synced from the canonical service, which adds `identify({ plan: "anonymous" })` with no ref.
+- **Tests.** `test/analytics-identity.test.mts` (consent gate, identity rules, pinned hash) and `test/analytics-emission.test.mts` (what reaches the GA4 dataLayer).
 
 ## 2026-11-17: Content refresh (lifecycle pass)
 

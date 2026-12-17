@@ -2,11 +2,14 @@
 
 import * as Sentry from "@sentry/nextjs";
 import { useEffect } from "react";
+import { sendEvent } from "@/lib/analytics-send";
 
-// Last-resort boundary: a render error that escaped every page boundary.
+// Last-resort boundary: a render error that escaped every page boundary. The root layout (and so
+// the GA tag) is what failed, so the analytics event may not reach GA; Sentry is the reliable record.
 export default function GlobalError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   useEffect(() => {
     Sentry.captureException(error);
+    sendEvent("error_boundary_shown", { digest: error.digest ?? "" });
   }, [error]);
 
   return (

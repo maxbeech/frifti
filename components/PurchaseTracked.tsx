@@ -4,12 +4,14 @@
 //
 // Frifti has no accounts, so the buyer is identified by a one-way reference to the checkout
 // session they paid through (computed on the server), as plan `paid`, right before `purchase`.
+// The user properties are sent only with analytics consent (lib/analytics-identity.ts); the
+// `purchase` event itself is unchanged by consent.
 "use client";
 
 import { useEffect, useRef } from "react";
 import { claimOnce, type EventCall } from "@/lib/analytics-events";
 import { sendCall } from "@/lib/analytics-send";
-import { identify } from "@/lib/openhelm-analytics";
+import { identifyUser } from "@/lib/analytics-identity";
 
 export function PurchaseTracked({ call, userRef, sessionId }: { call: EventCall; userRef: string; sessionId: string }) {
   const sent = useRef(false);
@@ -18,7 +20,7 @@ export function PurchaseTracked({ call, userRef, sessionId }: { call: EventCall;
     sent.current = true;
     // A reload of the success page is the same purchase, not a second one.
     if (!claimOnce(window.localStorage, `frifti-ga:purchase:${sessionId}`)) return;
-    identify({ userRef, plan: "paid" });
+    identifyUser({ userRef, plan: "paid" });
     sendCall(call);
   }, [call, userRef, sessionId]);
 
