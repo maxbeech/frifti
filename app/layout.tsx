@@ -11,6 +11,7 @@ import { FeedbackButton } from "@/components/FeedbackButton";
 import { JsonLd } from "@/components/JsonLd";
 import { OpenHelmAnalytics } from "../lib/openhelm-analytics";
 import { AnalyticsIdentity } from "@/components/AnalyticsIdentity";
+import { ActiveReturnMount } from "@/components/ActiveReturnMount";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -62,6 +63,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className={`${GeistSans.variable} ${fraunces.variable}`}>
       <body className="flex min-h-screen flex-col bg-bg text-ink antialiased">
+        {/* Analytics identity must come before the page subtree: React runs effects in tree order,
+            so a page's first journey event (claim_plan_generated on mount) would otherwise fire
+            before oh_plan / oh_user_ref are set. Keep these above {children}. */}
+        <OpenHelmAnalytics />
+        <AnalyticsIdentity />
+        <ActiveReturnMount />
         <JsonLd data={[organizationLd, websiteLd]} />
         <header className="bg-grain bg-brand">
           <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
@@ -120,8 +127,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           </div>
         </footer>
 
-        <OpenHelmAnalytics />
-        <AnalyticsIdentity />
       </body>
     </html>
   );
