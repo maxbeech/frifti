@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-17: Active-return measurement behind consent
+
+- Removed the shared tracker mount from `lib/openhelm-analytics.tsx`. It had been mounted without a consent key, so `oh_first_visit` and `oh_active_return` were sent to every visitor. It now mounts only through `components/ActiveReturnMount.tsx`, which reads the same consent key (`frifti-analytics-consent`, value `granted`) as `identify()`.
+- `lib/analytics-return.ts` and `lib/analytics-return-browser.ts` are the shared `active-return-v1` contract, copied from `OpenHelm/shared/src` with only the import specifier changed. Handled failures (storage unavailable, a tracker error) are reported to Sentry with ids and codes only.
+- `app/layout.tsx` mounts identity and the tracker before `<main>`, pinned by `test/analytics-layout-order.test.mts`.
+- Tests: `test/active-return.test.mts` (contract, consent gate, storage-failure reporting), `test/active-return-mount.test.mts` (mount wiring, Sentry routing, no unconsented mount).
+- Not yet live for anyone: no consent control writes `frifti-analytics-consent`, so no visitor is measured by `oh_first_visit` / `oh_active_return` until one ships.
+
 ## 2026-12-16: Top-of-guide wizard CTA
 
 - `app/blog/[slug]/page.tsx`: every guide now shows a "Start your free claim checklist" block above the article body, linking to the home wizard (`/#search`). GA4 (last 28 days) showed about three quarters of sessions landing on guides, where the only route into the wizard was the end-of-article CTA; plan-generation was 0 from guide landings. The end-of-article CTA is kept.

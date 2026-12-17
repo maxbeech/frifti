@@ -47,7 +47,6 @@
  * load gtag.js in a native shell.
  */
 "use client";
-import { ActiveReturnTracker } from "./active-return-tracker";
 
 import { Suspense, useEffect, useRef } from "react";
 import Script from "next/script";
@@ -211,7 +210,6 @@ gtag('config', '${MEASUREMENT_ID}', { send_page_view: false });`}
       </Script>
       <Suspense fallback={null}>
         <PageViews />
-        <ActiveReturnTracker measurementId={MEASUREMENT_ID} />
       </Suspense>
     </>
   );

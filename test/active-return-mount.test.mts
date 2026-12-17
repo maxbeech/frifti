@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 const read = (rel: string) => readFileSync(fileURLToPath(new URL(`../${rel}`, import.meta.url)), "utf8");
 const mount = read("components/ActiveReturnMount.tsx");
 const layout = read("app/layout.tsx");
+const sharedClient = read("lib/openhelm-analytics.tsx");
 
 let passed = 0;
 function test(name: string, fn: () => void) {
@@ -46,6 +47,10 @@ test("the tracker mounts before the page subtree, beside the identity component"
   const at = layout.indexOf("<ActiveReturnMount />");
   assert.ok(at >= 0 && at < main, "ActiveReturnMount must mount before <main>");
   assert.strictEqual(layout.split("<ActiveReturnMount />").length - 1, 1, "mounted exactly once");
+});
+
+test("the shared GA client no longer mounts an unconsented tracker", () => {
+  assert.ok(!sharedClient.includes("ActiveReturn"), "the tracker must mount only through ActiveReturnMount, behind consent");
 });
 
 console.log(`active-return-mount.test.mts: ${passed} passed`);

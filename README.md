@@ -108,7 +108,7 @@ unclaimed property from a state is always free — never pay a finder.
 
 GA4 is configured with `NEXT_PUBLIC_GA_MEASUREMENT_ID`. The reviewed value action is `claim_plan_generated` (First claim plan built). Portfolio returns use `active-return-v1`: a visible visit followed by a trusted interaction in a new session, at least three hours later and within seven days. Thirty idle minutes separate sessions; timers and passive tabs do not count. These are consented browser cohorts, not cross-device or native-app retention. Only complete seven-day cohorts can be compared.
 
-The generated return modules come from OpenHelm/shared/src through Products/_services/openhelm-analytics. Keep existing consent gates, exclude explicit test identities (`oh_is_test`), and run the return contract tests alongside the full test suite before release. Register the `oh_cohort_date` and `oh_return_contract` event dimensions in the selected GA property.
+The return modules (`lib/analytics-return.ts`, `lib/analytics-return-browser.ts`) are copies of OpenHelm/shared/src; `components/ActiveReturnMount.tsx` mounts them behind the same consent key as `identify()`, so no visitor is measured until consent is granted. Frifti has no consent control yet, so no visitor is measured by return events today. Keep existing consent gates, exclude explicit test identities (`oh_is_test`), and run the return contract tests alongside the full test suite before release. Register the `oh_cohort_date` and `oh_return_contract` event dimensions in the selected GA property.
 
 Generated Node analytics tests assert the empty error count without narrowing the mutable collection to `never[]`; storage-error checks remain unchanged.
 
